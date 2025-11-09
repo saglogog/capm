@@ -33,7 +33,7 @@ func floatReader(file string, recordColumn int) []float64 {
 	r := csv.NewReader(strings.NewReader(string(b)))
 	r.Comma = ';'
 
-	var indexSlice []float64
+	var columnSlice []float64
 
 	for {
 		record, err := r.Read()
@@ -49,54 +49,16 @@ func floatReader(file string, recordColumn int) []float64 {
 		if err != nil {
 			log.Fatal(err)
 		}
-		indexSlice = append(indexSlice, x)
+		columnSlice = append(columnSlice, x)
 		// fmt.Print(x)
 		// fmt.Println(record)
 
 	}
 
-	return indexSlice
+	return columnSlice
 }
 
 func main() {
-
-	// // use os.ReadFile to load the file into memory
-	// // Be careful with the os.ReadFile because it reads the whole file into memory.
-	// b, err := os.ReadFile("project_data/index.csv")
-	// if err != nil {
-	// 	log.Fatal(err)
-	// }
-
-	// // `b` contains everything your file has.
-	// // This writes it to the Standard Out.
-	// // os.Stdout.Write(b)
-
-	// // read from csv - we convert the byte input from the file to string
-	// // added reader r configuration to use ; instead of , for comma
-	// r := csv.NewReader(strings.NewReader(string(b)))
-	// r.Comma = ';'
-
-	// var indexSlice []float64
-
-	// for {
-	// 	record, err := r.Read()
-	// 	if err == io.EOF {
-	// 		break
-	// 	}
-	// 	if err != nil {
-	// 		log.Fatal(err)
-	// 	}
-
-	// 	// dataSlice = append(record)
-	// 	x, err := strconv.ParseFloat(record[1], 64)
-	// 	if err != nil {
-	// 		log.Fatal(err)
-	// 	}
-	// 	indexSlice = append(indexSlice, x)
-	// 	// fmt.Print(x)
-	// 	// fmt.Println(record)
-
-	// }
 
 	// testing the gonum/stats package
 	// see following tutorial for
@@ -137,3 +99,5 @@ func main() {
 	// variance, stde
 
 }
+
+// func calculate()
